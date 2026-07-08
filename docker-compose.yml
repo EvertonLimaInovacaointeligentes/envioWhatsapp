@@ -1,0 +1,25 @@
+services:
+  whatsapp-api:
+    build: .
+    container_name: whatsapp-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - sessions-data:/app/sessions
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - whatsapp-net
+
+networks:
+  whatsapp-net:
+    name: whatsapp-net
+    driver: bridge
+
+volumes:
+  sessions-data:
